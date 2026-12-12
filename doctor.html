@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Doctor Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="dashboard-header">
+        <div>
+            <h1>Doctor Dashboard</h1>
+            <p>Smart Patient Case Taking System</p>
+        </div>
+
+        <button class="dashboard-btn" onclick="location.href='index.html'">
+            + New Patient
+        </button>
+    </header>
+
+
+    <main class="dashboard-container">
+
+        <!-- STATISTICS -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <h3>Total Patients</h3>
+                <p id="totalPatients">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Today's Cases</h3>
+                <p id="todayCases">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Recent Cases</h3>
+                <p id="recentCases">0</p>
+            </div>
+
+        </section>
+        <!-- QUICK ACTIONS -->
+<section class="quick-actions">
+
+    <div class="quick-action-card">
+        <h3>New Patient</h3>
+        <p>Create a new patient case</p>
+
+        <button onclick="location.href='PATIENT.HTML'">
+            + Add Patient
+        </button>
+    </div>
+
+    <div class="quick-action-card">
+        <h3>Patient Records</h3>
+        <p>Search and view saved patient cases</p>
+
+        <button onclick="document.getElementById('searchPatient').focus()">
+            Search Records
+        </button>
+    </div>
+
+</section>
+
+
+        <!-- SEARCH -->
+
+        <section class="dashboard-section">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Patient Records</h2>
+                    <p>Search saved patient cases</p>
+                </div>
+
+                <input
+                    type="text"
+                    id="searchPatient"
+                    placeholder="Search by Name, ID or Phone..."
+                >
+
+            </div>
+
+
+            <!-- PATIENT TABLE -->
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Patient ID</th>
+                            <th>Name</th>
+                            <th>Gender</th>
+                            <th>Age</th>
+                            <th>Phone</th>
+                            <th>Date</th>
+                            <th>Ayurveda</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="dashboardTableBody">
+                        <!-- JavaScript will add patients here -->
+                    </tbody>
+
+                </table>
+
+                <p id="noDashboardPatients" class="no-patients">
+                    No patient records found.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="dashboard.js"></script>
+
+</body>
+</html>

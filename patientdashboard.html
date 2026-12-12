@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Patient Dashboard</h1>
+
+    <h3>Welcome, Patient</h3>
+
+    <div id="patientInfo">
+        <p>Please enter your Patient ID to view your record.</p>
+
+        <input type="text" id="patientId" placeholder="Enter Patient ID">
+
+        <br><br>
+
+        <button onclick="viewPatient()">View My Record</button>
+    </div>
+
+</div>
+
+<script>
+function viewPatient() {
+
+    const patientId = document.getElementById("patientId").value.trim();
+
+    if (patientId === "") {
+        alert("Please enter Patient ID");
+        return;
+    }
+
+    const patients = JSON.parse(localStorage.getItem("patients")) || [];
+
+    const patient = patients.find(
+        p => String(p.patientId) === String(patientId)
+    );
+
+    if (!patient) {
+        alert("Patient record not found!");
+        return;
+    }
+
+    document.getElementById("patientInfo").innerHTML = `
+        <h3>My Patient Record</h3>
+
+        <p><b>Patient ID:</b> ${patient.patientId || "-"}</p>
+        <p><b>Name:</b> ${patient.name || "-"}</p>
+        <p><b>Gender:</b> ${patient.gender || "-"}</p>
+        <p><b>Age:</b> ${patient.age || "-"}</p>
+        <p><b>Number:</b> ${patient.number || "-"}</p>
+        <p><b>Date:</b> ${patient.date || "-"}</p>
+
+        <h3>Chief Complaint</h3>
+        <p>${patient.chiefComplaint || "-"}</p>
+
+        <h3>Symptoms</h3>
+        <p>${
+            Array.isArray(patient.symptoms)
+            ? patient.symptoms.join(", ")
+            : (patient.symptoms || "-")
+        }</p>
+
+        <h3>Ayurveda</h3>
+        <p><b>Dominant Dosha:</b> ${
+            patient.ayurveda?.dominant || "-"
+        }</p>
+    `;
+}
+</script>
+
+</body>
+</html>

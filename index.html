@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="STYLE.CSS">
+</head>
+
+<body>
+
+<div class="login-page">
+
+    <div class="login-card">
+
+        <div class="logo-circle">🏥</div>
+
+        <h1>Patient Case Taking System</h1>
+
+        <p class="subtitle">
+            Smart & Simple Digital Healthcare
+        </p>
+
+        <h2>Login As</h2>
+
+        <div class="role-buttons">
+
+            <button class="role-btn doctor-btn"
+                    onclick="showDoctorLogin()">
+                👨‍⚕️ Doctor
+            </button>
+
+            <button class="role-btn patient-btn"
+                    onclick="showPatientOptions()">
+                🧑 Patient
+            </button>
+
+        </div>
+        <div id="doctorLogin" class="login-section" style="display:none;">
+
+    <h2>Doctor Login</h2>
+
+    <label for="doctorId">Doctor ID</label>
+    <input
+        type="text"
+        id="doctorId"
+        placeholder="Enter Doctor ID"
+    >
+
+    <label for="doctorPassword">Password</label>
+    <input
+        type="password"
+        id="doctorPassword"
+        placeholder="Enter Password"
+    >
+
+    <button onclick="doctorLogin()">Login</button>
+
+</div>
+
+        <div id="loginOptions"></div>
+
+    </div>
+ 
+</div>
+
+<script src="login.js"></script>
+
+</body>
+</html>
