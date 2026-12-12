@@ -30,13 +30,13 @@ function showPatientOptions() {
 }
 
 function doctorLogin() {
-    window.location.href = "DOCTOR.HTML";
+    window.location.href = "doctor.html";
 }
 
 function alreadyRegistered() {
-    window.location.href = "PATIENT-DASHBOARD.HTML";
+    window.location.href = "patientdashboard.html";
 }
 
 function newPatient() {
-    window.location.href = "PATIENT.HTML";
+    window.location.href = "patient.html";
 }
