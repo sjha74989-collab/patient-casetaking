@@ -53,11 +53,11 @@ function viewPatient() {
         <p><b>Name:</b> ${patient.name || "-"}</p>
         <p><b>Gender:</b> ${patient.gender || "-"}</p>
         <p><b>Age:</b> ${patient.age || "-"}</p>
-        <p><b>Number:</b> ${patient.number || "-"}</p>
+        <p><b>Number:</b> ${patient.phone || patient.number || "-"}</p>
         <p><b>Date:</b> ${patient.date || "-"}</p>
 
         <h3>Chief Complaint</h3>
-        <p>${patient.chiefComplaint || "-"}</p>
+        <p>${patient.complaint || patient.chiefComplaint || "-"}</p>
 
         <h3>Symptoms</h3>
         <p>${

@@ -1,3 +1,20 @@
+// Optional backend. Leave empty to work fully on this device.
+// When the API is deployed, set its HTTPS address here, e.g. "https://api.example.com"
+const API_BASE = "";
+
+function sendToBackend(patient) {
+    if (!API_BASE || !patient) return;
+    // Browsers block http:// calls made from an https:// page, so skip them.
+    if (location.protocol === "https:" && !API_BASE.startsWith("https://")) return;
+    try {
+        fetch(API_BASE + "/api/cases", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(patient)
+        }).catch(function (e) { console.warn("Backend not reachable; saved on this device only.", e); });
+    } catch (e) { /* local save is never blocked */ }
+}
+
 // ==========================================
 // PATIENT ID
 // ==========================================
@@ -387,25 +404,12 @@ window.currentPatient = {
     medication: medication,
     allergy: allergy,
     notes: notes,
+    followUp: Array.from(document.querySelectorAll(".smart-answer"))
+        .filter(function (a) { return a.value.trim() !== ""; })
+        .map(function (a) { return { question: a.dataset.question, answer: a.value.trim() }; }),
     date: new Date().toLocaleString()
 };
 });
-// SEND PATIENT DATA TO BACKEND
-fetch("http://localhost:5000/api/cases", {
-    method: "POST",
-    headers: {
-        "Content-Type": "application/json"
-    },
-    body: JSON.stringify(window.currentPatient)
-})
-.then(response => response.json())
-.then(data => {
-    console.log("Backend response:", data);
-})
-.catch(error => {
-    console.error("Backend connection error:", error);
-});
-
 // ==========================================
 // RESET
 // ==========================================
@@ -483,18 +487,7 @@ function updateProgress() {
 // ==========================================
 // SAVE CASE FUNCTIONALITY
 // ==========================================
-document.getElementById("saveBtn").addEventListener("click", function () {
-    if (!window.currentPatient) {
-        alert("First generate the case summary!");
-        return;
-    }
-
-    let patients = JSON.parse(localStorage.getItem("patients")) || [];
-    patients.push(window.currentPatient);
-    localStorage.setItem("patients", JSON.stringify(patients));
-
-    alert("Case saved successfully!\nPatient ID: " + window.currentPatient.patientId);
-});
+// Save handler: a single handler (saves or updates) is defined further below.
 // ==========================================
 // DASHBOARD & SEARCH FUNCTIONALITY
 // ==========================================
@@ -619,6 +612,7 @@ document.getElementById("saveBtn").addEventListener("click", function () {
     }
 
     localStorage.setItem("patients", JSON.stringify(patients));
+    sendToBackend(window.currentPatient);
     renderPatientsTable();
 });
 // PRINT PRESCRIPTION FUNCTION

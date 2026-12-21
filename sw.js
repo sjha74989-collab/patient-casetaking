@@ -1,5 +1,5 @@
 // Bump this number whenever you change any cached file.
-const CACHE_NAME = 'patient-case-taking-v2';
+const CACHE_NAME = 'patient-case-taking-v3';
 
 // File names match the GitHub repo exactly (GitHub Pages is case-sensitive).
 // A missing file is skipped, so a typo here will not break installation.
@@ -13,6 +13,7 @@ const SHELL = [
   './login.js',
   './script.js',
   './dashboard.js',
+  './backup.js',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',

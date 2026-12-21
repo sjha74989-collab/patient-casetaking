@@ -73,6 +73,21 @@
 </section>
 
 
+        <!-- BACKUP -->
+        <section class="quick-actions">
+            <div class="quick-action-card">
+                <h3>Backup</h3>
+                <p>Save all patient records to a file</p>
+                <button onclick="exportPatients()">&#11015; Export Backup</button>
+            </div>
+            <div class="quick-action-card">
+                <h3>Restore</h3>
+                <p>Add records from a backup file (nothing is overwritten)</p>
+                <button onclick="document.getElementById('importFile').click()">&#11014; Import Backup</button>
+                <input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importPatients(this)">
+            </div>
+        </section>
+
         <!-- SEARCH -->
 
         <section class="dashboard-section">
@@ -129,6 +144,7 @@
     </main>
 
 
+    <script src="backup.js"></script>
     <script src="dashboard.js"></script>
 
 </body>

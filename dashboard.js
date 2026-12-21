@@ -11,7 +11,7 @@ function getPatients() {
 
 // DISPLAY DASHBOARD
 
-function displayDashboard() {
+function displayDashboard(searchText = "") {
 
     const patients = getPatients();
 
@@ -57,7 +57,14 @@ document.getElementById("todayCases").textContent =
 
     // NO PATIENTS
 
-    if (patients.length === 0) {
+    const query = String(searchText || "").trim().toLowerCase();
+    const list = patients.filter(p =>
+        !query ||
+        (p.patientId || "").toLowerCase().includes(query) ||
+        (p.name || "").toLowerCase().includes(query) ||
+        (p.phone || "").toLowerCase().includes(query));
+
+    if (list.length === 0) {
 
         noPatients.style.display = "block";
 
@@ -70,7 +77,7 @@ document.getElementById("todayCases").textContent =
 
     // DISPLAY PATIENTS
 
-    patients.forEach(patient => {
+    list.forEach(patient => {
 
         const row = document.createElement("tr");
 
@@ -160,6 +167,11 @@ function printPatient(patientId) {
     const symptoms = Array.isArray(patient.symptoms)
         ? patient.symptoms.join(", ")
         : (patient.symptoms || "-");
+
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+    const followUp = Array.isArray(patient.followUp) && patient.followUp.length
+        ? patient.followUp.map(f => `<p><b>${esc(f.question)}</b><br>${esc(f.answer)}</p>`).join("")
+        : "-";
 
     const printWindow = window.open("", "_blank");
 
@@ -300,7 +312,7 @@ function printPatient(patientId) {
     </div>
 
     <div class="content">
-        ${patient.chiefComplaint || "-"}
+        ${patient.complaint || patient.chiefComplaint || "-"}
     </div>
 
 
@@ -310,6 +322,15 @@ function printPatient(patientId) {
 
     <div class="content">
         ${symptoms}
+    </div>
+
+
+    <div class="section-title">
+        Follow-up Answers
+    </div>
+
+    <div class="content">
+        ${followUp}
     </div>
 
 
@@ -413,87 +434,16 @@ function viewMedicalReport(patientId) {
         "Phone: " + (patient.phone || "-") + "\n" +
         "Date: " + (patient.date || "-") + "\n\n" +
         "Chief Complaint:\n" +
-        (patient.chiefComplaint || "-") + "\n\n" +
+        (patient.complaint || patient.chiefComplaint || "-") + "\n\n" +
         "Symptoms:\n" +
         symptoms
     );
 }
 
-// SEARCH PATIENT
-
-document
-    .getElementById("searchPatient")
-    .addEventListener("input", function () {
-
-        const searchValue =
-            this.value.toLowerCase();
-
-        const patients = getPatients();
-
-        const filteredPatients = patients.filter(patient => {
-
-            return (
-
-                (patient.patientId || "")
-                    .toLowerCase()
-                    .includes(searchValue)
-
-                ||
-
-                (patient.name || "")
-                    .toLowerCase()
-                    .includes(searchValue)
-
-                ||
-
-                (patient.phone || "")
-                    .toLowerCase()
-                    .includes(searchValue)
-
-            );
-
-        });
-
-
-        const tableBody =
-            document.getElementById("dashboardTableBody");
-
-        tableBody.innerHTML = "";
-
-
-        filteredPatients.forEach(patient => {
-
-            const row = document.createElement("tr");
-
-            row.innerHTML = `
-
-                <td>${patient.patientId || "-"}</td>
-                <td>${patient.name || "-"}</td>
-                <td>${patient.gender || "-"}</td>
-                <td>${patient.age || "-"}</td>
-                <td>${patient.phone || "-"}</td>
-                <td>${patient.date || "-"}</td>
-
-                <td>
-                    <button
-                        class="view-btn"
-                        onclick="viewPatient('${patient.patientId}')">
-                        View
-                    </button>
-                    <button
-    class="view-btn"
-    onclick="viewMedicalReport('${patient.patientId}')">
-    Medical Report
-</button>
-                </td>
-
-            `;
-
-            tableBody.appendChild(row);
-
-        });
-
-    });
+// SEARCH PATIENT (re-uses the same row renderer, so Print / Report / Delete stay)
+document.getElementById("searchPatient").addEventListener("input", function () {
+    displayDashboard(this.value);
+});
 
 
 // LOAD DASHBOARD
