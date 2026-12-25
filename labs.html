@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratory Tests</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="dashboard-header">
+        <div><h1>Laboratory Tests</h1><p id="who">Loading...</p></div>
+        <button class="dashboard-btn" onclick="location.href='doctor.html'">Back</button>
+    </header>
+    <main class="dashboard-container">
+        <section class="card">
+            <div id="labsHost" data-manual="1"></div>
+            <div class="buttons"><button type="button" class="submit-btn" id="saveLabs">Save Lab Results</button></div>
+        </section>
+    </main>
+    <script src="labs.js"></script>
+    <script>
+        var pid = new URLSearchParams(location.search).get("id");
+        var all = []; try { all = JSON.parse(localStorage.getItem("patients")) || []; } catch (e) {}
+        var p = all.filter(function (x) { return String(x.patientId) === String(pid); })[0];
+        if (!p) { alert("Patient record not found!"); location.href = "doctor.html"; }
+        else {
+            document.getElementById("who").textContent = (p.name || "-") + " | " + p.patientId + " | " + (p.gender || "-");
+            LabsUI.mount(document.getElementById("labsHost"), p.labs || [], function () { return p.gender || ""; });
+            document.getElementById("saveLabs").addEventListener("click", function () {
+                var bad = LabsUI.problems();
+                if (bad.length) { alert("Enter the result value for: " + bad.join(", ")); return; }
+                p.labs = LabsUI.collect(); p.schemaVersion = 2;
+                localStorage.setItem("patients", JSON.stringify(all));
+                alert("Lab results saved."); location.href = "doctor.html";
+            });
+        }
+    </script>
+</body>
+</html>
