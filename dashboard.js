@@ -116,6 +116,11 @@ document.getElementById("todayCases").textContent =
     onclick="deletePatient('${patient.patientId}')">
     Delete
 </button>
+    <button
+        class="view-btn"
+        onclick="location.href='labs.html?id=${encodeURIComponent(patient.patientId)}'">
+        Labs
+    </button>
 
             </td>
 
@@ -362,6 +367,8 @@ function printPatient(patientId) {
 
     </div>
 
+
+    ${window.LabsUI ? LabsUI.summaryHTML(patient.labs) : ""}
 
     <div class="section-title">
         Doctor's Remarks

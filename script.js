@@ -407,8 +407,12 @@ window.currentPatient = {
     followUp: Array.from(document.querySelectorAll(".smart-answer"))
         .filter(function (a) { return a.value.trim() !== ""; })
         .map(function (a) { return { question: a.dataset.question, answer: a.value.trim() }; }),
+    schemaVersion: 2,
+    labs: window.LabsUI ? LabsUI.collect() : [],
     date: new Date().toLocaleString()
 };
+try { if (window.LabsUI) document.getElementById("summary").insertAdjacentHTML("beforeend", LabsUI.summaryHTML(window.currentPatient.labs)); } catch (e) {}
+
 });
 // ==========================================
 // RESET
@@ -431,6 +435,7 @@ document
 
 
         patientId = generatePatientId();
+        if (window.LabsUI) LabsUI.reset();
 
         document.getElementById("patientId")
             .textContent = patientId;
@@ -649,6 +654,7 @@ function printPatientCase(patientId) {
                 <tr><th>Medical History</th><td colspan="3">${p.history || 'None'}</td></tr>
                 <tr><th>Notes</th><td colspan="3">${p.notes || 'None'}</td></tr>
             </table>
+            ${window.LabsUI ? LabsUI.summaryHTML(p.labs) : ""}
             <div class="footer">
                 <br><br>
                 <p>____________________<br>Doctor's Signature</p>

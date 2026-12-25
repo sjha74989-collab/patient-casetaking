@@ -25,6 +25,7 @@
 
 </div>
 
+<script src="labs.js"></script>
 <script>
 function viewPatient() {
 
@@ -70,6 +71,8 @@ function viewPatient() {
         <p><b>Dominant Dosha:</b> ${
             patient.ayurveda?.dominant || "-"
         }</p>
+
+        ${window.LabsUI ? LabsUI.summaryHTML(patient.labs) : ""}
     `;
 }
 </script>
